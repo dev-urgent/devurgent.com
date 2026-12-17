@@ -3,50 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevUrgent</title>
+<title>DevUrgent — digital products services</title>
 <meta name="description" content="DevUrgent — digital products services: consulting, development, operation and management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root { color-scheme: light dark; }
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6; margin: 0; }
-main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-h1 { font-size: 2.2rem; margin: 0 0 .25rem; }
-.tagline { font-size: 1.15rem; color: #555; margin: 0 0 2rem; }
-h2 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
-ul, ol { padding-left: 1.2rem; }
-li { margin: .3rem 0; }
-a { color: #1a5fb4; }
-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #ccc; color: #666; font-size: .9rem; }
-@media (prefers-color-scheme: dark) { .tagline, footer { color: #aaa; } a { color: #78aeff; } footer { border-color: #444; } }
+:root{
+  --paper:#F5F4F0; --ink:#101114; --muted:#5D6270; --line:#DEDCD5;
+  --signal:#E5322D; --signal-soft:rgba(229,50,45,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,.brand,.big{font-family:'Space Grotesk',Inter,sans-serif}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.links{display:flex;gap:26px;font-size:.92rem;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--signal)}
+
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);margin:0 0 16px}
+.hero h1{font-size:clamp(2.4rem,6.5vw,5rem);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0 0 22px;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero p{font-size:1.1rem;color:var(--muted);max-width:38rem;margin:0 0 30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.signal{background:var(--signal);color:#fff}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+
+section{padding:64px 0}
+.kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);margin:0 0 10px}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px}
+.lede{color:var(--muted);max-width:44rem;margin:0 0 30px}
+
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.service{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.service .idx{font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--signal);font-size:.9rem;margin-bottom:8px}
+.service h3{margin:0 0 4px;font-size:1.02rem}
+.service p{margin:0;color:var(--muted);font-size:.9rem}
+
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.product{display:block;border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;transition:transform .15s ease,box-shadow .15s ease}
+.product:hover{transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(16,17,20,.35)}
+.product .bar{height:5px;border-radius:99px;margin-bottom:18px}
+.product.meshant .bar{background:linear-gradient(90deg,#17C6E6,#2F6BFF)}
+.product.ayvuforge .bar{background:linear-gradient(90deg,#F5A524,#FF7A1A)}
+.product h3{font-size:1.25rem;margin:0 0 6px;letter-spacing:-.01em}
+.product p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.product .go{font-weight:600;font-size:.9rem}
+.product .go::after{content:" →"}
+
+.band{background:var(--ink);color:var(--paper);border-radius:22px;padding:44px 28px}
+.band .outer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.band h2{margin:0}
+.band p{color:#B6B9C4;margin:6px 0 0}
+.band a.btn.ghost{border-color:rgba(245,244,240,.3);color:var(--paper)}
+
+footer{padding:32px 0 46px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink);font-weight:600}
+footer a:hover{color:var(--signal)}
+
+@media (max-width:820px){
+  .links{display:none}
+  .band .outer{flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>DevUrgent</h1>
-  <p class="tagline">Digital products services — consulting, development, operation and management.</p>
-</header>
+<div class="wrap">
+  <header class="nav">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="4" y="4" width="32" height="32" rx="9" fill="#101114"/>
+        <path d="M14 13h6.5c4.4 0 7.5 2.8 7.5 7s-3.1 7-7.5 7H14V13zm4 3.6v6.8h2.4c2.2 0 3.6-1.3 3.6-3.4s-1.4-3.4-3.6-3.4H18z" fill="#F5F4F0"/>
+        <rect x="26" y="26" width="6" height="6" rx="2" fill="#E5322D"/>
+      </svg>
+      DevUrgent
+    </a>
+    <nav class="links">
+      <a href="#what">What we do</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+</div>
 
-<section>
-  <h2>What we do</h2>
-  <p>DevUrgent provides digital products services: consulting, development, operation and management.</p>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">DevUrgent</p>
+    <h1>Digital products services — <em>built, run, owned.</em></h1>
+    <p>Consulting, development, operation and management for data and agent platforms.</p>
+    <div class="cta">
+      <a class="btn signal" href="#products">Products →</a>
+      <a class="btn ghost" href="mailto:contact@devurgent.com">Contact</a>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <p class="kicker">What we do</p>
+    <h2>Four services</h2>
+    <div class="services">
+      <div class="service"><div class="idx">01</div><h3>Consulting</h3><p>Architecture and governance design for data and agent platforms.</p></div>
+      <div class="service"><div class="idx">02</div><h3>Development</h3><p>Build and integrate the platform, its contracts and its gates.</p></div>
+      <div class="service"><div class="idx">03</div><h3>Operation</h3><p>Run the platform — the release cadence, the syncs, the evidence.</p></div>
+      <div class="service"><div class="idx">04</div><h3>Management</h3><p>Own the lifecycle: roadmaps, governance, the operating model.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <p class="kicker">Products</p>
+    <h2>Two products, one house</h2>
+    <div class="products">
+      <a class="product meshant" href="https://meshant.com">
+        <div class="bar"></div>
+        <h3>Meshant</h3>
+        <p>The Data Interoperability Hub — the open-source core for governed data products: contracts, quality, privacy and access.</p>
+        <span class="go">meshant.com</span>
+      </a>
+      <a class="product ayvuforge" href="https://ayvuforge.com">
+        <div class="bar"></div>
+        <h3>AyvuForge</h3>
+        <p>The evidence-bound agent harness — agent intake, a role-pipeline driver, and owner gates.</p>
+        <span class="go">ayvuforge.com</span>
+      </a>
+    </div>
+  </div>
 </section>
 
 <section>
-  <h2>Products</h2>
-  <ul>
-    <li><a href="https://meshant.com">Meshant</a> — the Data Interoperability Hub: an open-source core for governed data products.</li>
-    <li><a href="https://ayvuforge.com">AyvuForge</a> — the evidence-bound agent harness.</li>
-  </ul>
+  <div class="wrap">
+    <div class="band" id="contact">
+      <div class="outer">
+        <div>
+          <h2>Talk to DevUrgent</h2>
+          <p>mailto:contact@devurgent.com</p>
+        </div>
+        <div class="cta">
+          <a class="btn signal" href="mailto:contact@devurgent.com">contact@devurgent.com</a>
+          <a class="btn ghost" href="https://github.com/dev-urgent">github.com/dev-urgent</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-  <h2>Contact</h2>
-  <p><a href="mailto:contact@devurgent.com">contact@devurgent.com</a></p>
-</section>
-
-<footer>
-  <p><a href="https://github.com/dev-urgent">GitHub</a> · © 2026 DevUrgent</p>
-</footer>
-</main>
+<div class="wrap">
+  <footer>
+    <span>© 2026 DevUrgent</span>
+    <span><a href="https://meshant.com">Meshant</a> · <a href="https://ayvuforge.com">AyvuForge</a> · <a href="https://github.com/dev-urgent">GitHub</a></span>
+  </footer>
+</div>
 </body>
 </html>
