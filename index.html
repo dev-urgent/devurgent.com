@@ -12,7 +12,7 @@
 :root{
   --bg:#0B111C; --panel:#101827; --panel-2:#0E141F; --line:#22304A;
   --ink:#E9EEF7; --muted:#93A2BC;
-  --cyan:#17C6E6; --blue:#2F6BFF; --amber:#F5A524; --ember:#FF7A1A;
+  --cyan:#17C6E6; --blue:#2F6BFF; --amber:#F5A524; --ember:#FF7A1A; --spark:#A78BFA;
   --cool:linear-gradient(100deg,var(--cyan),var(--blue));
   --warm:linear-gradient(100deg,var(--amber),var(--ember));
   --both:linear-gradient(100deg,var(--cyan) 0%,var(--blue) 42%,var(--amber) 58%,var(--ember) 100%);
@@ -28,18 +28,20 @@ a{color:inherit;text-decoration:none}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:1.05rem}
 .brand svg{width:30px;height:30px}
 .links{display:flex;gap:26px;font-size:.92rem;color:var(--muted);font-weight:500}
-.links a:hover{color:var(--ink)}
+.links a:hover{color:var(--ink);text-decoration:underline wavy var(--spark) 1.5px;text-underline-offset:4px}
 
 .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;
   background:
     radial-gradient(700px 420px at 6% 0%,rgba(23,198,230,.20),transparent 60%),
     radial-gradient(700px 420px at 96% 100%,rgba(245,165,36,.18),transparent 60%),
+    radial-gradient(520px 320px at 55% 45%,rgba(167,139,250,.14),transparent 65%),
     linear-gradient(150deg,var(--panel) 0%,var(--panel-2) 100%)}
 .hero .wrap{padding:70px 24px 76px}
 .eyebrow{font-family:'JetBrains Mono',monospace;display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--both);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 14px}
 .hero h1{font-size:clamp(2.2rem,5.6vw,4.2rem);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:0 0 20px;max-width:16ch}
 .hero p{font-size:1.08rem;color:#B7C3D8;max-width:36rem;margin:0 0 28px}
-.rule{height:3px;width:220px;border-radius:99px;background:var(--both);margin:0 0 26px}
+.rule{height:3px;width:220px;border-radius:99px;background:var(--both);background-size:200% 100%;margin:0 0 26px;animation:slide 7s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .15s ease}
 .btn:hover{transform:translateY(-1px)}
@@ -89,6 +91,9 @@ footer a:hover{color:var(--amber)}
   .links{display:none}
   .band .outer{flex-direction:column;align-items:flex-start}
 }
+.dotgrid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,238,247,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.inf{color:#A78BFA;font-weight:600}
 </style>
 </head>
 <body>
@@ -113,7 +118,7 @@ footer a:hover{color:var(--amber)}
   </header>
 </div>
 
-<section class="hero">
+<section class="hero"><div class="dotgrid"></div>
   <div class="wrap">
     <p class="eyebrow">DevUrgent · Digital Products Services</p>
     <h1>Build, run and own digital products.</h1>
@@ -180,6 +185,7 @@ footer a:hover{color:var(--amber)}
 <div class="wrap">
   <footer>
     <span>© 2026 DevUrgent</span>
+    <span class="inf">∞ neurodivergent-friendly</span>
     <span><a href="https://meshant.com">Meshant</a> · <a href="https://ayvuforge.com">AyvuForge</a> · <a href="https://github.com/dev-urgent">GitHub</a></span>
   </footer>
 </div>
