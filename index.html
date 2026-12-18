@@ -101,6 +101,16 @@ footer a:hover{color:var(--amber)}
 .dotgrid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,238,247,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .inf{color:#A78BFA;font-weight:600}
+
+/* how we operate / how we work */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.node{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.gate{padding:8px 12px;border-radius:10px;border:1px dashed var(--spark);background:rgba(167,139,250,.12);color:var(--spark);font-weight:600}
+.arr{color:var(--muted)}
+.flow-note{margin-top:14px;color:var(--muted);font-size:.92rem;max-width:52rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)}
+.product .chip{border-color:rgba(233,238,247,.2)}
 </style>
 </head>
 <body>
@@ -139,7 +149,8 @@ footer a:hover{color:var(--amber)}
     </a>
     <nav class="links">
       <a href="#what">What we do</a>
-      <a href="#think">How we think</a>
+      <a href="#operate">How we operate</a>
+      <a href="#work">How we work</a>
       <a href="#products">Products</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -219,6 +230,41 @@ footer a:hover{color:var(--amber)}
   </div>
 </section>
 
+<section id="operate">
+  <div class="wrap">
+    <p class="kicker cool">How we operate</p>
+    <h2>The method is the house style</h2>
+    <p class="lede">Evidence-bound, gated, in the open — the same rules for every product we build, run and own.</p>
+    <div class="services">
+      <div class="service"><div class="idx">01</div><h3>Evidence-bound</h3><p>Every change is a package with checkable acceptance criteria and a red-first test. A claim without evidence is not a claim.</p></div>
+      <div class="service"><div class="idx">02</div><h3>Owner gates</h3><p>Design → implementation → verdict. The owner decides at each gate — the system never approves its own work.</p></div>
+      <div class="service"><div class="idx">03</div><h3>A ledger</h3><p>Decisions, costs and outcomes recorded append-only; every claim classed verified, reference or deferred.</p></div>
+      <div class="service"><div class="idx">04</div><h3>Open core, proprietary on top</h3><p>The core is Apache-2.0 and stands on its own. Proprietary capabilities add on top — the gates hold in both editions.</p></div>
+      <div class="service"><div class="idx">05</div><h3>Bring your own</h3><p>Your models, your keys, your cloud — BYOM and BYOK. Money flows through your keys; your data stays yours.</p></div>
+      <div class="service"><div class="idx">06</div><h3>Contracts as gates</h3><p>A contract that nothing executes is a document. Data contracts, package manifests, capability claims — each one can say no.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <p class="kicker warm">How we work</p>
+    <h2>One package, three roles, three gates</h2>
+    <p class="lede">The house runs on the method it ships: a change is a package, the roles are fresh sessions, the owner decides at every gate.</p>
+    <div class="flow">
+      <span class="node">the package</span><span class="arr">→</span>
+      <span class="node">architect</span><span class="arr">→</span>
+      <span class="gate">owner gate · design</span><span class="arr">→</span>
+      <span class="node">developer</span><span class="arr">→</span>
+      <span class="gate">owner gate · impl</span><span class="arr">→</span>
+      <span class="node">qa</span><span class="arr">→</span>
+      <span class="gate">owner gate · verdict</span><span class="arr">→</span>
+      <span class="node">done</span>
+    </div>
+    <p class="flow-note">A NO-GO sends the package back to a new architect leg — never a developer patch. Every step is in the ledger. The harness we build — AyvuForge — is this method made executable.</p>
+  </div>
+</section>
+
 <section id="think">
   <div class="wrap">
     <p class="kicker spark">How we think</p>
@@ -236,17 +282,19 @@ footer a:hover{color:var(--amber)}
   <div class="wrap">
     <p class="kicker warm">Products</p>
     <h2>Two products, one house</h2>
-    <div class="products">
+        <div class="products">
       <a class="product meshant" href="https://meshant.com">
         <div class="bar"></div>
         <h3>Meshant</h3>
-        <p>The Data Interoperability Hub — the open-source core for governed data products: contracts, quality, privacy and access.</p>
+        <p>The Data Interoperability Hub — an open-source core for governed data products: contracts, quality, privacy and access. Proprietary Enterprise capabilities add the semantic layer, marketplace, billing and the assistant on top.</p>
+        <div class="chips"><span class="chip">Community · Apache-2.0</span><span class="chip">Enterprise · proprietary</span></div>
         <span class="go">meshant.com</span>
       </a>
       <a class="product ayvuforge" href="https://ayvuforge.com">
         <div class="bar"></div>
         <h3>AyvuForge</h3>
-        <p>The evidence-bound agent harness — agent intake, a role-pipeline driver, and owner gates.</p>
+        <p>The evidence-bound agent harness — packages, a role pipeline, owner gates and a ledger. Bring your own model and your own keys.</p>
+        <div class="chips"><span class="chip">Apache-2.0</span><span class="chip">BYOM · BYOK</span></div>
         <span class="go">ayvuforge.com</span>
       </a>
     </div>
