@@ -161,20 +161,37 @@ footer a:hover{color:var(--amber)}
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 520 420">
         <defs>
-          <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#17C6E6"/><stop offset=".35" stop-color="#2F6BFF"/>
-            <stop offset=".55" stop-color="#A78BFA"/><stop offset=".8" stop-color="#F5A524"/>
-            <stop offset="1" stop-color="#FF7A1A"/>
-          </linearGradient>
+          <linearGradient id="s_data" gradientUnits="userSpaceOnUse" x1="260" y1="190" x2="110" y2="70"><stop offset="0" stop-color="#E9EEF7"/><stop offset="1" stop-color="#17C6E6"/></linearGradient>
+          <linearGradient id="s_design" gradientUnits="userSpaceOnUse" x1="260" y1="190" x2="420" y2="70"><stop offset="0" stop-color="#E9EEF7"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient>
+          <linearGradient id="s_ops" gradientUnits="userSpaceOnUse" x1="260" y1="190" x2="480" y2="250"><stop offset="0" stop-color="#E9EEF7"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+          <linearGradient id="s_research" gradientUnits="userSpaceOnUse" x1="260" y1="190" x2="300" y2="380"><stop offset="0" stop-color="#E9EEF7"/><stop offset="1" stop-color="#F5A524"/></linearGradient>
+          <linearGradient id="s_law" gradientUnits="userSpaceOnUse" x1="260" y1="190" x2="90" y2="360"><stop offset="0" stop-color="#E9EEF7"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
+          <linearGradient id="s_software" gradientUnits="userSpaceOnUse" x1="260" y1="190" x2="60" y2="220"><stop offset="0" stop-color="#E9EEF7"/><stop offset="1" stop-color="#17C6E6"/></linearGradient>
+          <linearGradient id="e_do" gradientUnits="userSpaceOnUse" x1="420" y1="70" x2="480" y2="250"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+          <linearGradient id="e_lr" gradientUnits="userSpaceOnUse" x1="90" y1="360" x2="300" y2="380"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#F5A524"/></linearGradient>
+          <linearGradient id="e_dops" gradientUnits="userSpaceOnUse" x1="110" y1="70" x2="480" y2="250"><stop offset="0" stop-color="#17C6E6"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+          <linearGradient id="e_sr" gradientUnits="userSpaceOnUse" x1="60" y1="220" x2="300" y2="380"><stop offset="0" stop-color="#17C6E6"/><stop offset="1" stop-color="#F5A524"/></linearGradient>
+          <linearGradient id="e_dl" gradientUnits="userSpaceOnUse" x1="420" y1="70" x2="90" y2="360"><stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#FF7A1A"/></linearGradient>
         </defs>
-        <g stroke="url(#pg)" stroke-width="2" opacity=".55" fill="none">
-          <path d="M110 70L260 190M420 70L260 190M480 250L260 190M300 380L260 190M90 360L260 190M60 220L260 190"/>
-          <path d="M110 70L60 220M420 70L480 250M90 360L300 380M110 70L480 250M60 220L300 380M420 70L90 360"/>
+        <g stroke-width="2" opacity=".6" fill="none">
+          <line x1="260" y1="190" x2="110" y2="70" stroke="url(#s_data)"/>
+          <line x1="260" y1="190" x2="420" y2="70" stroke="url(#s_design)"/>
+          <line x1="260" y1="190" x2="480" y2="250" stroke="url(#s_ops)"/>
+          <line x1="260" y1="190" x2="300" y2="380" stroke="url(#s_research)"/>
+          <line x1="260" y1="190" x2="90" y2="360" stroke="url(#s_law)"/>
+          <line x1="260" y1="190" x2="60" y2="220" stroke="url(#s_software)"/>
+          <line x1="110" y1="70" x2="60" y2="220" stroke="#17C6E6"/>
+          <line x1="420" y1="70" x2="480" y2="250" stroke="url(#e_do)"/>
+          <line x1="90" y1="360" x2="300" y2="380" stroke="url(#e_lr)"/>
+          <line x1="110" y1="70" x2="480" y2="250" stroke="url(#e_dops)"/>
+          <line x1="60" y1="220" x2="300" y2="380" stroke="url(#e_sr)"/>
+          <line x1="420" y1="70" x2="90" y2="360" stroke="url(#e_dl)"/>
         </g>
-        <g fill="url(#pg)">
-          <circle cx="110" cy="70" r="10"/><circle cx="420" cy="70" r="10"/><circle cx="480" cy="250" r="10"/>
-          <circle cx="300" cy="380" r="10"/><circle cx="90" cy="360" r="10"/><circle cx="60" cy="220" r="10"/>
-          <circle cx="260" cy="190" r="14"/>
+        <g>
+          <circle cx="110" cy="70" r="10" fill="#17C6E6"/><circle cx="420" cy="70" r="10" fill="#2F6BFF"/>
+          <circle cx="480" cy="250" r="10" fill="#A78BFA"/><circle cx="300" cy="380" r="10" fill="#F5A524"/>
+          <circle cx="90" cy="360" r="10" fill="#FF7A1A"/><circle cx="60" cy="220" r="10" fill="#17C6E6"/>
+          <circle cx="260" cy="190" r="14" fill="#E9EEF7"/>
         </g>
         <g fill="#A9B6CC" font-family="'JetBrains Mono',monospace" font-size="14">
           <text x="260" y="170" text-anchor="middle">ai</text><text x="122" y="60">data</text>
