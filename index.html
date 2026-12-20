@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DevUrgent — digital products services</title>
-<meta name="description" content="DevUrgent — AI-first digital products services: consulting, development, operation and management.">
+<title>DevUrgent — AI-first digital product services</title>
+<meta name="description" content="DevUrgent — AI-first digital product services: consulting, development, operation and management for data products, AI agents and the platforms that make them reusable.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -63,6 +63,8 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 .lede{color:var(--muted);max-width:44rem;margin:0 0 30px}
 
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.services.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.services.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .service{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .service .idx{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.8rem;margin-bottom:8px;background:var(--prism);-webkit-background-clip:text;background-clip:text;color:transparent}
 .service h3{margin:0 0 4px;font-size:1.02rem}
@@ -97,6 +99,10 @@ footer a:hover{color:var(--amber)}
   .hero-art{max-width:420px}
   .links{display:none}
   .band .outer{flex-direction:column;align-items:flex-start}
+  .services.cols-4,.services.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .services.cols-4,.services.cols-3{grid-template-columns:1fr}
 }
 .dotgrid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,238,247,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -108,6 +114,30 @@ footer a:hover{color:var(--amber)}
 .gate{padding:8px 12px;border-radius:10px;border:1px dashed var(--spark);background:rgba(167,139,250,.12);color:var(--spark);font-weight:600}
 .arr{color:var(--muted)}
 .flow-note{margin-top:14px;color:var(--muted);font-size:.92rem;max-width:52rem}
+.flow .node,.flow .gate{position:relative;cursor:help}
+.flow .tip{
+  position:absolute;left:50%;bottom:calc(100% + 10px);z-index:10;
+  width:max-content;max-width:min(260px,70vw);padding:10px 12px;
+  border-radius:10px;border:1px solid var(--line);background:var(--panel-2);
+  color:var(--ink);font-family:Inter,system-ui,sans-serif;
+  font-size:.82rem;line-height:1.45;text-align:left;white-space:normal;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(-50%) translateY(4px);
+  transition:opacity .15s ease,transform .15s ease;
+}
+.flow .tip::after{content:"";position:absolute;left:50%;top:100%;
+  transform:translateX(-50%);border:6px solid transparent;
+  border-top-color:var(--line)}
+.flow .node:hover .tip,.flow .node:focus-visible .tip,
+.flow .gate:hover .tip,.flow .gate:focus-visible .tip{
+  opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.flow > :first-child .tip{left:0;transform:translateY(4px)}
+.flow > :first-child .tip::after{left:26px;transform:none}
+.flow > :last-child .tip{left:auto;right:0;transform:translateY(4px)}
+.flow > :last-child .tip::after{left:auto;right:26px;transform:none}
+.flow > :first-child:hover .tip,.flow > :first-child:focus-visible .tip,
+.flow > :last-child:hover .tip,.flow > :last-child:focus-visible .tip{transform:translateY(0)}
+.flow [tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)}
 .product .chip{border-color:rgba(233,238,247,.2)}
@@ -160,10 +190,10 @@ footer a:hover{color:var(--amber)}
 <section class="hero"><div class="dotgrid"></div>
   <div class="wrap">
     <div>
-      <p class="eyebrow">DevUrgent · Digital Products Services</p>
+      <p class="eyebrow">DevUrgent · Digital Product Services</p>
       <h1>Build, run and <em>own</em> digital products.</h1>
       <div class="rule"></div>
-      <p>AI-first digital products services — consulting, development, operation and management for data and agent platforms.</p>
+      <p>AI-first digital product services — consulting, development, operation and management for data products, AI agents and the platforms that make them reusable.</p>
       <div class="cta">
         <a class="btn primary" href="#products">Products →</a>
         <a class="btn ghost" href="mailto:contact@devurgent.com">Contact</a>
@@ -221,11 +251,12 @@ footer a:hover{color:var(--amber)}
   <div class="wrap">
     <p class="kicker cool">What we do</p>
     <h2>Four services</h2>
-    <div class="services">
-      <div class="service"><div class="idx">01</div><h3>Consulting</h3><p>Architecture and governance design for data and agent platforms.</p></div>
-      <div class="service"><div class="idx">02</div><h3>Development</h3><p>Build and integrate the platform, its contracts and its gates.</p></div>
-      <div class="service"><div class="idx">03</div><h3>Operation</h3><p>Run the platform — the release cadence, the syncs, the evidence.</p></div>
-      <div class="service"><div class="idx">04</div><h3>Management</h3><p>Own the lifecycle: roadmaps, governance, the operating model.</p></div>
+    <p class="lede">Four services, one product lifecycle. A digital product today is made of data, AI and agents — and it lasts when it is run as a platform: governed, measured, reusable.</p>
+    <div class="services cols-4">
+      <div class="service"><div class="idx">01</div><h3>Consulting</h3><p>Strategy, architecture and governance for data, AI and agent products — where to start, what to build first, and the rules it must satisfy.</p></div>
+      <div class="service"><div class="idx">02</div><h3>Development</h3><p>Build the product and the platform behind it — data products, AI agents, the contracts that state the rules, the gates that enforce them, and the integrations and APIs that connect them.</p></div>
+      <div class="service"><div class="idx">03</div><h3>Operation</h3><p>Run it in production — releases, data syncs, monitoring, incident response and cost; the platform kept healthy, measured and auditable.</p></div>
+      <div class="service"><div class="idx">04</div><h3>Management</h3><p>Own the product across its lifecycle — direction and priorities, budget, providers, governance and the operating model that keeps it useful.</p></div>
     </div>
   </div>
 </section>
@@ -235,13 +266,13 @@ footer a:hover{color:var(--amber)}
     <p class="kicker cool">How we operate</p>
     <h2>The AyvuForge method, brought to business</h2>
     <p class="lede">The discipline we build into our products, applied to every engagement — need, proposal, contract, run, proof, delivery.</p>
-    <div class="services">
-      <div class="service"><div class="idx">01</div><h3>The need</h3><p>We start from what you actually need — written down and agreed, not assumed.</p></div>
-      <div class="service"><div class="idx">02</div><h3>The proposal</h3><p>A written proposal with time, budget and goals — and how each goal will be verified.</p></div>
-      <div class="service"><div class="idx">03</div><h3>The contract</h3><p>The agreement is a gate: scope, goals, budget, boundary. You decide — nothing starts before you do.</p></div>
-      <div class="service"><div class="idx">04</div><h3>The run</h3><p>The work runs in self-contained units — a budget, acceptance criteria, a boundary — and you see it at every gate.</p></div>
-      <div class="service"><div class="idx">05</div><h3>The proof</h3><p>We prove the goals: measured, recorded, verifiable. A goal not shown is not met.</p></div>
-      <div class="service"><div class="idx">06</div><h3>The delivery</h3><p>The outcome goes into operation — with the record, the evidence and the source.</p></div>
+    <div class="services cols-3">
+      <div class="service"><div class="idx">01</div><h3>The need</h3><p>We start from what you actually need — written down, clarified and agreed with you. The problem comes before the solution.</p></div>
+      <div class="service"><div class="idx">02</div><h3>The proposal</h3><p>A written proposal with time, budget and goals — and how each goal will be verified. You know exactly what you are approving.</p></div>
+      <div class="service"><div class="idx">03</div><h3>The contract</h3><p>The agreement is your gate: scope, goals, budget and what is out of scope. You decide — nothing starts before you do.</p></div>
+      <div class="service"><div class="idx">04</div><h3>The run</h3><p>The work runs in self-contained units — each with a budget, acceptance criteria and a clear scope — and you see every unit at its gate.</p></div>
+      <div class="service"><div class="idx">05</div><h3>The proof</h3><p>We prove the goals: measured, recorded, verifiable. A goal counts when it is shown — and the record stays with you.</p></div>
+      <div class="service"><div class="idx">06</div><h3>The delivery</h3><p>The outcome goes into operation — with the record, the evidence and the source, documented and owned by you.</p></div>
     </div>
   </div>
 </section>
@@ -250,15 +281,15 @@ footer a:hover{color:var(--amber)}
   <div class="wrap">
     <p class="kicker warm">How we work</p>
     <h2>From a need to a proven delivery</h2>
-    <p class="lede">The method runs the same way every time.</p>
+    <p class="lede">The method runs the same way every time. Hover or focus a step for detail.</p>
     <div class="flow">
-      <span class="node">the need</span><span class="arr">→</span>
-      <span class="node">the proposal — time · budget · goals</span><span class="arr">→</span>
-      <span class="gate">gate · you sign the contract</span><span class="arr">→</span>
-      <span class="node">the run</span><span class="arr">→</span>
-      <span class="node">the proof — the goals, measured</span><span class="arr">→</span>
-      <span class="gate">gate · you accept</span><span class="arr">→</span>
-      <span class="node">delivery</span>
+      <span class="node" tabindex="0" aria-describedby="tip-need">the need<span class="tip" id="tip-need" role="tooltip">The real requirement — written, clarified and agreed before any solution.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="tip-proposal">the proposal — time · budget · goals<span class="tip" id="tip-proposal" role="tooltip">Time, budget and goals, written down — and, for each goal, how it will be verified.</span></span><span class="arr">→</span>
+      <span class="gate" tabindex="0" aria-describedby="tip-gate-contract">gate · you sign the contract<span class="tip" id="tip-gate-contract" role="tooltip">Scope, goals, budget and what is out of scope. Nothing starts until you decide.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="tip-run">the run<span class="tip" id="tip-run" role="tooltip">Self-contained units with a budget, acceptance criteria and a clear scope — visible at every gate.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="tip-proof">the proof — the goals, measured<span class="tip" id="tip-proof" role="tooltip">Goals measured and recorded. A goal counts when it is shown.</span></span><span class="arr">→</span>
+      <span class="gate" tabindex="0" aria-describedby="tip-gate-accept">gate · you accept<span class="tip" id="tip-gate-accept" role="tooltip">The evidence is accepted — or a change returns to a fresh proposal, never a silent patch.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="tip-delivery">delivery<span class="tip" id="tip-delivery" role="tooltip">Into operation with the record, the evidence and the source.</span></span>
     </div>
     <p class="flow-note">You decide twice: the contract and the acceptance. Between them the method carries the work — budgeted, gated, recorded. A change of direction goes back to a fresh proposal, never a silent patch.</p>
   </div>
@@ -268,7 +299,7 @@ footer a:hover{color:var(--amber)}
   <div class="wrap">
     <p class="kicker spark">How we think</p>
     <h2>A different way of thinking</h2>
-    <div class="services">
+    <div class="services cols-4">
       <div class="service"><div class="idx">01</div><h3>First principles</h3><p>We reason from the constraint up — not from the template down.</p></div>
       <div class="service"><div class="idx">02</div><h3>Cross-domain</h3><p>Data, software, law, design, operations — the answer usually lives between two fields.</p></div>
       <div class="service"><div class="idx">03</div><h3>Systems first</h3><p>Trace the whole path — from contract to gate to evidence.</p></div>
