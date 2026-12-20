@@ -138,6 +138,16 @@ footer a:hover{color:var(--amber)}
 .flow > :first-child:hover .tip,.flow > :first-child:focus-visible .tip,
 .flow > :last-child:hover .tip,.flow > :last-child:focus-visible .tip{transform:translateY(0)}
 .flow [tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:640px){
+  .flow .tip{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-width:none;transform:none;font-size:.86rem}
+  .flow .tip::after{display:none}
+  .flow .node:hover .tip,.flow .node:focus-visible .tip,
+  .flow .gate:hover .tip,.flow .gate:focus-visible .tip{transform:none}
+  .flow > :first-child .tip,.flow > :last-child .tip{left:12px;right:12px;transform:none}
+  .flow > :first-child .tip::after,.flow > :last-child .tip::after{display:none}
+  .flow > :first-child:hover .tip,.flow > :first-child:focus-visible .tip,
+  .flow > :last-child:hover .tip,.flow > :last-child:focus-visible .tip{transform:none}
+}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:4px 11px;font-size:.72rem;font-family:'JetBrains Mono',monospace;color:var(--muted)}
 .product .chip{border-color:rgba(233,238,247,.2)}
